@@ -88,7 +88,7 @@ for (const theme of ["light", "dark"] as const) {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(520);
     expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-    await expect(dialog.getByText(/~ is not expanded/)).toBeVisible();
+    await expect(dialog.getByText(/its own configuration and sign-in/)).toBeVisible();
     if (process.env.OPENIDEA_AGENT_DUPLICATE_SHOTS)
       await dialog.screenshot({ path: `${process.env.OPENIDEA_AGENT_DUPLICATE_SHOTS}/dialog-${theme}-520.png` });
 

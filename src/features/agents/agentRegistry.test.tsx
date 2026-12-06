@@ -1681,7 +1681,7 @@ describe("custom agents", () => {
       expect(within(dialog).queryByRole("textbox", { name: "Command" })).toBeNull();
       expect(within(dialog).queryByRole("textbox", { name: "Arguments" })).toBeNull();
       expect(dialog).toHaveTextContent("Set CLAUDE_CONFIG_DIR to give this copy its own configuration and sign-in.");
-      expect(dialog).toHaveTextContent("Paths must be absolute: ~ is not expanded.");
+      expect(dialog).toHaveTextContent("to give this copy its own configuration and sign-in.");
       fireEvent.change(name, { target: { value: "Claude Work" } });
       expect(id).toHaveValue("claude-work");
       fireEvent.change(id, { target: { value: "work" } });
@@ -1698,9 +1698,7 @@ describe("custom agents", () => {
       await waitFor(() => expect(row("Gemini CLI")).toBeInTheDocument());
       fireEvent.click(within(row("Gemini CLI")).getByRole("button", { name: "Duplicate…" }));
       const dialog = await screen.findByRole("dialog", { name: "Duplicate Gemini CLI" });
-      expect(dialog).toHaveTextContent(
-        "Variables this copy starts with, such as its own configuration directory. Paths must be absolute: ~ is not expanded.",
-      );
+      expect(dialog).toHaveTextContent("Variables this copy starts with, such as its own configuration directory.");
     });
 
     it("saves the copy with its base and no command, then selects it", async () => {

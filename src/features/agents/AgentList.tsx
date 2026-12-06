@@ -67,14 +67,12 @@ const CONFIG_DIR_ENV: Record<string, string> = {
   copilot: "COPILOT_HOME",
 };
 
-/** Paths in environment variables reach the agent as written: nothing expands `~`. */
+/** The hint under a copy's environment variables. */
 function copyEnvHint(base: string): string {
   const variable = CONFIG_DIR_ENV[base];
   return variable
-    ? tx`Set ${variable} to give this copy its own configuration and sign-in. Paths must be absolute: ~ is not expanded.`
-    : tx(
-        "Variables this copy starts with, such as its own configuration directory. Paths must be absolute: ~ is not expanded.",
-      );
+    ? tx`Set ${variable} to give this copy its own configuration and sign-in.`
+    : tx("Variables this copy starts with, such as its own configuration directory.");
 }
 
 /** The name of agent `id` in the list, else the id itself. */
